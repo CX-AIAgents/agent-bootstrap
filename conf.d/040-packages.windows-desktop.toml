@@ -14,7 +14,7 @@ run = "mise run --skip-tools add-scoop-buckets"
 [tasks.add-scoop-buckets]
 description = "Ensure custom Scoop buckets are added before installing packages"
 hide = true
-shell = "pwsh -NoLogo -NoProfile -Command"
+shell = "powershell -NoLogo -NoProfile -Command"
 run = '''
 $ErrorActionPreference = 'Stop'
 $customBuckets = @{

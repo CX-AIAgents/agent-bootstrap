@@ -69,10 +69,9 @@ Start-Transcript -Path (Join-Path $workDir 'setup.log') -Force | Out-Null
 try {
   Set-Location -LiteralPath $env:USERPROFILE
 
-  Write-Host '1/4 Checking WinGet, Visual C++ runtime, and PowerShell 7...'
+  Write-Host '1/4 Checking WinGet and Visual C++ runtime...'
   if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) { Install-SandboxWinGet }
   Install-WinGetPackage 'Microsoft.VCRedist.2015+.x64'
-  Install-WinGetPackage 'Microsoft.PowerShell' @('--installer-type', 'wix')
   Update-SessionPath
 
   Write-Host '2/4 Preparing Scoop and Git...'
@@ -95,7 +94,7 @@ try {
   if (-not (Test-Path -LiteralPath (Join-Path $env:USERPROFILE '.local\bin\mise.exe'))) {
     $miseInstaller = Join-Path $workDir 'Install-Mise.ps1'
     Invoke-Checked curl.exe @('--fail', '--silent', '--show-error', '--location', '--retry', '2', '--output', $miseInstaller, 'https://mise.run/powershell')
-    Invoke-Checked pwsh.exe @('-NoLogo', '-NoProfile', '-File', $miseInstaller)
+    Invoke-Checked powershell.exe @('-NoLogo', '-NoProfile', '-File', $miseInstaller)
     Update-SessionPath
   }
 
@@ -115,4 +114,4 @@ try {
 Set-Location -LiteralPath $repo
 Write-Host "`nREADY  Prerequisites installed in $repo."
 Write-Host "Run mise bootstrap when ready. Type exit to close.`n"
-& pwsh.exe -NoLogo
+& powershell.exe -NoLogo
