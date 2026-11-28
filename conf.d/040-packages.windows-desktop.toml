@@ -5,7 +5,8 @@ run = "mise run --skip-tools add-scoop-buckets"
 [bootstrap.packages]
 "scoop:backit/elyterminal" = "latest"
 "scoop:extras/openidea" = "latest"
-"scoop:nerd-fonts/Meslo-NF" = "latest"
+"scoop:nerd-fonts/Meslo-NF" = "latest" # best for terminal
+"scoop:nerd-fonts/JetBrainsMono-NF" = "latest" # best for coding
 
 [tasks.add-scoop-buckets]
 description = "Ensure custom Scoop buckets are added before installing packages"
