@@ -19,7 +19,7 @@ For both Windows and Linux:
 
 - A clean system
 - `mise` is installed, use default installation script
-- git
+- git (needed for cloning this repo, see [How to bootstrap](#how-to-bootstrap))
   - windows: `scoop install git`
   - linux: `sudo apt install git`
 
