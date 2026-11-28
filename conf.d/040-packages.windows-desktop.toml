@@ -5,8 +5,10 @@ run = "mise run --skip-tools add-scoop-buckets"
 [bootstrap.packages]
 "scoop:backit/elyterminal" = "latest"
 "scoop:extras/openidea" = "latest"
-"scoop:nerd-fonts/Meslo-NF" = "latest" # best for terminal
-"scoop:nerd-fonts/JetBrainsMono-NF" = "latest" # best for coding
+# best for terminal
+"scoop:nerd-fonts/Meslo-NF" = "latest"
+# best for coding, maybe better than Jetbrain Mono, see https://www.reddit.com/r/neovim/comments/1itje9p/is_anyone_else_very_picky_about_which_monospace/
+"scoop:nerd-fonts/CommitMono-NF" = "latest"
 
 [tasks.add-scoop-buckets]
 description = "Ensure custom Scoop buckets are added before installing packages"
