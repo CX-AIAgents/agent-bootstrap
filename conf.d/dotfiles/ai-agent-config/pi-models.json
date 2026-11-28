@@ -1,9 +1,16 @@
 {
   "providers": {
+    "zai": {
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4/"
+    },
     "openai": {
       "modelOverrides": {
-        "gpt-6-astra": { "contextWindow": 500000 },
-        "gpt-6.2-astra": { "contextWindow": 500000 }
+        "gpt-6-astra": {
+          "contextWindow": 500000
+        },
+        "gpt-6.2-astra": {
+          "contextWindow": 500000
+        }
       }
     }
   }
