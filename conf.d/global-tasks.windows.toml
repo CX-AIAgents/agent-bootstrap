@@ -11,9 +11,9 @@ run = [
   { task = "global:update-tools:local" },
 ]
 
-# Use Windows PowerShell instead of pwsh.exe or scoop.cmd (which spawns pwsh.exe) so scoop can still update pwsh.
 [tasks."global:update-tools:scoop"]
 description = "Update Scoop and installed Scoop packages"
+# Use Windows PowerShell instead of pwsh.exe or scoop.cmd (which spawns pwsh.exe) so scoop can still update pwsh.
 shell = "powershell -NoLogo -NoProfile -Command"
 run = [
   "scoop update",

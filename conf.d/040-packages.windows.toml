@@ -1,7 +1,7 @@
 # Scoop must already be installed in the chosen C/D drive location.
 [bootstrap.packages]
 "scoop:main/git" = "latest"
-"scoop:main/pwsh" = "latest"
+"scoop:main/pwsh" = "latest" # since 7.7, MSI packaging is no longer available, so no winget installation
 "scoop:main/lsd" = "latest"
 "scoop:main/fzf" = "latest"
 "scoop:main/zoxide" = "latest"
