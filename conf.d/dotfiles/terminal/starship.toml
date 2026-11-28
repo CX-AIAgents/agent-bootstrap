@@ -15,13 +15,13 @@
 #   Prompt Spacing            Sparse
 #   Icons                     Many icons
 #   Icon Set                  Nerd Font
-#   Icon Padding              None
+#   Icon Padding              Moderate
 #   Prompt Flow               Concise
 #   Enable Transient Prompt?  Yes
 #
 # To change them, open configure.html, click "Load settings from a file" and pick this
 # file. It reads them from the next line.
-# p10k-starship: style=rainbow&colors=256&time=24h&separators=angled&heads=sharp&tails=flat&lines=2&connection=dotted&frame=none&color=2&spacing=sparse&icons=many&symbols=nerd&padding=none&flow=concise&transient=yes
+# p10k-starship: style=rainbow&colors=256&time=24h&separators=angled&heads=sharp&tails=flat&lines=2&connection=dotted&frame=none&color=2&spacing=sparse&icons=many&symbols=nerd&padding=moderate&flow=concise&transient=yes
 
 "$schema" = 'https://starship.rs/config-schema.json'
 
@@ -245,7 +245,7 @@ vimcmd_replace_one_symbol = '[▶](fg:76)'
 # Operating system logo.
 [os]
 disabled = false
-format = '[ $symbol ](fg:232 bg:os)[](fg:os bg:dir)'
+format = '[ $symbol  ](fg:232 bg:os)[](fg:os bg:dir)'
 style = ''
 
 [os.symbols]
@@ -313,12 +313,12 @@ Zorin = ''
 
 # Current directory. The repository root is shown in bold, like p10k's anchors.
 [directory]
-format = '[  ](fg:253 bg:dir)[$read_only]($read_only_style)[$path]($style)[ ](bg:dir)'
-repo_root_format = '[  ](fg:253 bg:dir)[$read_only]($read_only_style)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[ ](bg:dir)'
+format = '[   ](fg:253 bg:dir)[$read_only]($read_only_style)[$path]($style)[ ](bg:dir)'
+repo_root_format = '[   ](fg:253 bg:dir)[$read_only]($read_only_style)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[ ](bg:dir)'
 style = 'bold fg:231 bg:dir'
 before_repo_root_style = 'fg:253 bg:dir'
 repo_root_style = 'bold fg:231 bg:dir'
-read_only = '󰌾 '
+read_only = '󰌾  '
 read_only_style = 'fg:253 bg:dir'
 truncation_length = 7
 truncation_symbol = '…/'
@@ -328,7 +328,7 @@ truncate_to_repo = false
 # status counters.
 [git_branch]
 format = '[](fg:prev_bg bg:git)[ $symbol$branch](fg:16 bg:git)([:](fg:22 bg:git)[$remote_branch](fg:16 bg:git))[ ](bg:git)'
-symbol = ' '
+symbol = '  '
 only_attached = true
 truncation_length = 32
 truncation_symbol = '…'
@@ -361,7 +361,7 @@ conflicted = '[~${count} ](fg:124 bg:prev_bg)'
 staged = '[+${count} ](fg:16 bg:prev_bg)'
 modified = '[!${count} ](fg:16 bg:prev_bg)'
 renamed = '[»${count} ](fg:16 bg:prev_bg)'
-deleted = '[${count} ](fg:16 bg:prev_bg)'
+deleted = '[ ${count} ](fg:16 bg:prev_bg)'
 untracked = '[?${count} ](fg:16 bg:prev_bg)'
 
 # Lines added and deleted. Off, as in Starship's defaults.
@@ -376,7 +376,7 @@ format = '[](fg:prev_bg bg:vcsh)[ vcsh $repo ](fg:16 bg:vcsh)'
 [fossil_branch]
 disabled = true
 format = '[](fg:prev_bg bg:git)[ $symbol$branch ](fg:16 bg:git)'
-symbol = ' '
+symbol = '  '
 
 [fossil_metrics]
 disabled = true
@@ -385,7 +385,7 @@ format = '([+$added ](fg:16 bg:prev_bg))([-$deleted ](fg:16 bg:prev_bg))'
 [hg_branch]
 disabled = true
 format = '[](fg:prev_bg bg:git)[ $symbol$branch(:$topic) ](fg:16 bg:git)'
-symbol = ' '
+symbol = '  '
 
 [hg_state]
 disabled = true
@@ -394,68 +394,68 @@ format = '[$state ](fg:124 bg:prev_bg)'
 [pijul_channel]
 disabled = true
 format = '[](fg:prev_bg bg:git)[ $symbol$channel ](fg:16 bg:git)'
-symbol = ' '
+symbol = '  '
 
 # Exit status: a check mark after success, the exit code and a cross after an error. It
 # always comes first on the right and draws the right head.
 [status]
 disabled = false
 format = '$symbol'
-success_symbol = '[](fg:status_ok)[  ](fg:76 bg:status_ok)'
-symbol = '[](fg:status_error)[ $status  ](fg:226 bg:status_error)'
+success_symbol = '[](fg:status_ok)[   ](fg:76 bg:status_ok)'
+symbol = '[](fg:status_error)[ $status   ](fg:226 bg:status_error)'
 
 # How long the last command took, from 3 seconds on.
 [cmd_duration]
 min_time = 3000
-format = '[](fg:duration bg:prev_bg)[ $duration  ](fg:231 bg:duration)'
+format = '[](fg:duration bg:prev_bg)[ $duration   ](fg:231 bg:duration)'
 
 [jobs]
 format = '[](fg:jobs bg:prev_bg)[ $symbol ](fg:231 bg:jobs)'
-symbol = ''
+symbol = ' '
 
 # Disabled because it runs direnv before every prompt. Set disabled = false if you use
 # direnv.
 [direnv]
 disabled = true
 format = '[](fg:direnv bg:prev_bg)[ $symbol ](fg:16 bg:direnv)'
-symbol = ''
+symbol = ' '
 
 # Tools and toolchains, shown inside projects that use them. The list, its order and
 # which ones are on follow Starship's defaults.
 [docker_context]
 format = '[](fg:docker_context bg:prev_bg)[ ($context )$symbol](fg:231 bg:docker_context)'
-symbol = ' '
+symbol = '  '
 
 [package]
 format = '[](fg:package bg:prev_bg)[ ($version )$symbol](fg:16 bg:package)'
-symbol = '󰏗 '
+symbol = '󰏗  '
 version_format = '${raw}'
 
 [bun]
 format = '[](fg:bun bg:prev_bg)[ ($version )$symbol](fg:231 bg:bun)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [c]
 format = '[](fg:c bg:prev_bg)[ ($version(-$name) )$symbol](fg:16 bg:c)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [cmake]
 format = '[](fg:cmake bg:prev_bg)[ ($version )$symbol](fg:231 bg:cmake)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [cobol]
 format = '[](fg:cobol bg:prev_bg)[ ($version )$symbol](fg:231 bg:cobol)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 # Off, as in Starship's defaults. Set disabled = false to show it.
 [cpp]
 disabled = true
 format = '[](fg:cpp bg:prev_bg)[ ($version(-$name) )$symbol](fg:231 bg:cpp)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [daml]
@@ -465,296 +465,296 @@ version_format = '${raw}'
 
 [dart]
 format = '[](fg:dart bg:prev_bg)[ ($version )$symbol](fg:16 bg:dart)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [deno]
 format = '[](fg:deno bg:prev_bg)[ ($version )$symbol](fg:16 bg:deno)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [dotnet]
 format = '[](fg:dotnet bg:prev_bg)[ ($version )$symbol](fg:231 bg:dotnet)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [elixir]
 format = '[](fg:elixir bg:prev_bg)[ ($version )$symbol](fg:231 bg:elixir)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [elm]
 format = '[](fg:elm bg:prev_bg)[ ($version )$symbol](fg:16 bg:elm)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [erlang]
 format = '[](fg:erlang bg:prev_bg)[ ($version )$symbol](fg:231 bg:erlang)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 # Off, as in Starship's defaults. Set disabled = false to show it.
 [fennel]
 disabled = true
 format = '[](fg:fennel bg:prev_bg)[ ($version )$symbol](fg:16 bg:fennel)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [fortran]
 format = '[](fg:fortran bg:prev_bg)[ ($version(-$name) )$symbol](fg:231 bg:fortran)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [gleam]
 format = '[](fg:gleam bg:prev_bg)[ ($version )$symbol](fg:16 bg:gleam)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [golang]
 format = '[](fg:golang bg:prev_bg)[ ($version )$symbol](fg:16 bg:golang)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [gradle]
 format = '[](fg:gradle bg:prev_bg)[ ($version )$symbol](fg:231 bg:gradle)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [haskell]
 format = '[](fg:haskell bg:prev_bg)[ ($version )$symbol](fg:16 bg:haskell)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [haxe]
 format = '[](fg:haxe bg:prev_bg)[ ($version )$symbol](fg:16 bg:haxe)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [helm]
 format = '[](fg:helm bg:prev_bg)[ ($version )$symbol](fg:16 bg:helm)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [java]
 format = '[](fg:java bg:prev_bg)[ ($version )$symbol](fg:231 bg:java)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [julia]
 format = '[](fg:julia bg:prev_bg)[ ($version )$symbol](fg:231 bg:julia)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [kotlin]
 format = '[](fg:kotlin bg:prev_bg)[ ($version )$symbol](fg:231 bg:kotlin)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [lua]
 format = '[](fg:lua bg:prev_bg)[ ($version )$symbol](fg:231 bg:lua)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [maven]
 format = '[](fg:maven bg:prev_bg)[ ($version )$symbol](fg:231 bg:maven)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [mojo]
 format = '[](fg:mojo bg:prev_bg)[ ($version )$symbol](fg:16 bg:mojo)'
-symbol = '󰈸 '
+symbol = '󰈸  '
 
 [nim]
 format = '[](fg:nim bg:prev_bg)[ ($version )$symbol](fg:16 bg:nim)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [nodejs]
 format = '[](fg:nodejs bg:prev_bg)[ ($version )$symbol](fg:16 bg:nodejs)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [ocaml]
 format = '[](fg:ocaml bg:prev_bg)[ ($version( \($switch_indicator$switch_name\)) )$symbol](fg:16 bg:ocaml)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [odin]
 format = '[](fg:odin bg:prev_bg)[ ($version )$symbol](fg:16 bg:odin)'
-symbol = '󰟢 '
+symbol = '󰟢  '
 
 [opa]
 format = '[](fg:opa bg:prev_bg)[ ($version )$symbol](fg:231 bg:opa)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [perl]
 format = '[](fg:perl bg:prev_bg)[ ($version )$symbol](fg:231 bg:perl)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [php]
 format = '[](fg:php bg:prev_bg)[ ($version )$symbol](fg:231 bg:php)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [pulumi]
 format = '[](fg:pulumi bg:prev_bg)[ (($username@)$stack )$symbol](fg:231 bg:pulumi)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [purescript]
 format = '[](fg:purescript bg:prev_bg)[ ($version )$symbol](fg:16 bg:purescript)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [python]
 format = '[](fg:python bg:prev_bg)[ ($version( $virtualenv) )$symbol](fg:16 bg:python)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [quarto]
 format = '[](fg:quarto bg:prev_bg)[ ($version )$symbol](fg:16 bg:quarto)'
-symbol = '󰐙 '
+symbol = '󰐙  '
 version_format = '${raw}'
 
 [raku]
 format = '[](fg:raku bg:prev_bg)[ ($version-$vm_version )$symbol](fg:16 bg:raku)'
-symbol = '󱖊 '
+symbol = '󱖊  '
 version_format = '${raw}'
 
 [rlang]
 format = '[](fg:rlang bg:prev_bg)[ ($version )$symbol](fg:231 bg:rlang)'
-symbol = '󰟔 '
+symbol = '󰟔  '
 version_format = '${raw}'
 
 [red]
 format = '[](fg:red bg:prev_bg)[ ($version )$symbol](fg:231 bg:red)'
-symbol = '󱍼 '
+symbol = '󱍼  '
 version_format = '${raw}'
 
 [ruby]
 format = '[](fg:ruby bg:prev_bg)[ ($version )$symbol](fg:231 bg:ruby)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [rust]
 format = '[](fg:rust bg:prev_bg)[ ($version )$symbol](fg:16 bg:rust)'
-symbol = '󱘗 '
+symbol = '󱘗  '
 version_format = '${raw}'
 
 [scala]
 format = '[](fg:scala bg:prev_bg)[ ($version )$symbol](fg:231 bg:scala)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [solidity]
 format = '[](fg:solidity bg:prev_bg)[ ($version )$symbol](fg:231 bg:solidity)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [swift]
 format = '[](fg:swift bg:prev_bg)[ ($version )$symbol](fg:16 bg:swift)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [terraform]
 format = '[](fg:terraform bg:prev_bg)[ ($workspace )$symbol](fg:231 bg:terraform)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [typst]
 format = '[](fg:typst bg:prev_bg)[ ($version )$symbol](fg:231 bg:typst)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [vlang]
 format = '[](fg:vlang bg:prev_bg)[ ($version )$symbol](fg:231 bg:vlang)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [vagrant]
 format = '[](fg:vagrant bg:prev_bg)[ ($version )$symbol](fg:16 bg:vagrant)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [xmake]
 format = '[](fg:xmake bg:prev_bg)[ ($version )$symbol](fg:16 bg:xmake)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [zig]
 format = '[](fg:zig bg:prev_bg)[ ($version )$symbol](fg:16 bg:zig)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [buf]
 format = '[](fg:buf bg:prev_bg)[ ($version )$symbol](fg:231 bg:buf)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [guix_shell]
 format = '[](fg:guix_shell bg:prev_bg)[ $symbol](fg:16 bg:guix_shell)'
-symbol = ' '
+symbol = '  '
 
 [nix_shell]
 format = '[](fg:nix_shell bg:prev_bg)[ ($state( $name) )$symbol](fg:16 bg:nix_shell)'
-symbol = ' '
+symbol = '  '
 
 [conda]
 format = '[](fg:conda bg:prev_bg)[ ($environment )$symbol](fg:231 bg:conda)'
-symbol = ' '
+symbol = '  '
 ignore_base = true
 
 [pixi]
 format = '[](fg:pixi bg:prev_bg)[ ($version( \($environment\)) )$symbol](fg:16 bg:pixi)'
-symbol = '󰏗 '
+symbol = '󰏗  '
 version_format = '${raw}'
 
 [meson]
 format = '[](fg:meson bg:prev_bg)[ ($project )$symbol](fg:231 bg:meson)'
-symbol = '󰔷 '
+symbol = '󰔷  '
 
 [spack]
 format = '[](fg:spack bg:prev_bg)[ ($environment )$symbol](fg:16 bg:spack)'
-symbol = ' '
+symbol = '  '
 
 # Off, as in Starship's defaults. Set disabled = false to show it.
 [memory_usage]
 disabled = true
 format = '[](fg:memory_usage bg:prev_bg)[ ($ram( | $swap) )$symbol](fg:231 bg:memory_usage)'
-symbol = '󰍛 '
+symbol = '󰍛  '
 
 # Off: p10k shows this only while you type a matching command (kubectl, az, gcloud),
 # Starship would show it all the time. The same goes for azure and gcloud below.
 [kubernetes]
 disabled = true
 format = '[](fg:kubernetes bg:prev_bg)[ ($context( /$namespace) )$symbol](fg:231 bg:kubernetes)'
-symbol = '󱃾 '
+symbol = '󱃾  '
 
 [aws]
 format = '[](fg:aws bg:prev_bg)[ ($profile( $region) )$symbol](fg:16 bg:aws)'
-symbol = ' '
+symbol = '  '
 
 [gcloud]
 disabled = true
 format = '[](fg:gcloud bg:prev_bg)[ ($project )$symbol](fg:16 bg:gcloud)'
-symbol = '󱇶 '
+symbol = '󱇶  '
 
 [openstack]
 format = '[](fg:openstack bg:prev_bg)[ ($cloud( \($project\)) )$symbol](fg:16 bg:openstack)'
-symbol = ' '
+symbol = '  '
 
 [azure]
 disabled = true
 format = '[](fg:azure bg:prev_bg)[ ($subscription )$symbol](fg:231 bg:azure)'
-symbol = ' '
+symbol = '  '
 
 # Off, as in Starship's defaults. Set disabled = false to show it.
 [nats]
 disabled = true
 format = '[](fg:nats bg:prev_bg)[ ($name )$symbol](fg:231 bg:nats)'
-symbol = ' '
+symbol = '  '
 
 # Off, as in Starship's defaults. Set disabled = false to show it.
 [mise]
@@ -764,20 +764,20 @@ symbol = 'mise '
 
 [crystal]
 format = '[](fg:crystal bg:prev_bg)[ ($version )$symbol](fg:231 bg:crystal)'
-symbol = ' '
+symbol = '  '
 version_format = '${raw}'
 
 [container]
 format = '[](fg:container bg:prev_bg)[ ($name )$symbol](fg:16 bg:container)'
-symbol = ' '
+symbol = '  '
 
 [singularity]
 format = '[](fg:singularity bg:prev_bg)[ ($env )$symbol](fg:231 bg:singularity)'
-symbol = ' '
+symbol = '  '
 
 [netns]
 format = '[](fg:netns bg:prev_bg)[ ($name )$symbol](fg:231 bg:netns)'
-symbol = '󰛳 '
+symbol = '󰛳  '
 
 # Off, as in Starship's defaults. Set disabled = false to show it.
 [localip]
@@ -788,7 +788,7 @@ format = '[](fg:localip bg:prev_bg)[ ($localipv4 )](fg:16 bg:localip)'
 [shlvl]
 disabled = true
 format = '[](fg:shlvl bg:prev_bg)[ ($shlvl )$symbol](fg:16 bg:shlvl)'
-symbol = '󰹍 '
+symbol = '󰹍  '
 
 # Off, as in Starship's defaults. Set disabled = false to show it.
 [shell]
@@ -799,16 +799,16 @@ format = '[](fg:shell bg:prev_bg)[ $indicator ](fg:16 bg:shell)'
 [sudo]
 disabled = true
 format = '[](fg:sudo bg:prev_bg)[ $symbol](fg:231 bg:sudo)'
-symbol = ' '
+symbol = '  '
 
 # Battery, shown below 10%, as in Starship's defaults.
 [battery]
 format = '[](fg:battery bg:prev_bg)[ $percentage $symbol]($style)'
-full_symbol = '󰁹 '
-charging_symbol = '󰂄 '
-discharging_symbol = '󰂃 '
-unknown_symbol = '󰂑 '
-empty_symbol = '󰂎 '
+full_symbol = '󰁹  '
+charging_symbol = '󰂄  '
+discharging_symbol = '󰂃  '
+unknown_symbol = '󰂑  '
+empty_symbol = '󰂎  '
 display = [{ threshold = 10, style = 'fg:231 bg:battery' }]
 
 # user@host, shown for root and over SSH.
@@ -826,4 +826,4 @@ ssh_symbol = ''
 [time]
 disabled = false
 time_format = '%H:%M:%S'
-format = '[](fg:time bg:prev_bg)[ $time  ](fg:231 bg:time)'
+format = '[](fg:time bg:prev_bg)[ $time   ](fg:231 bg:time)'
