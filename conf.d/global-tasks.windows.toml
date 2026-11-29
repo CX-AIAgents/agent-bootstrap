@@ -1,4 +1,6 @@
-# Windows overrides and additions for global-tasks.toml.
+# Windows global tasks and platform-specific subtasks for global-tasks.toml.
+
+# Windows side update tools task
 [tasks."global:update-tools"]
 description = "Update Scoop, global tools, agent extensions, and cua-driver"
 run = [

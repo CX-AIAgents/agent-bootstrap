@@ -1,16 +1,9 @@
-# Global tasks available after bootstrap (outside the bootstrap run order).
-# To add or override this update task:
+# Tasks that are global to the mise.
+# So far only update-tools related are here
+
+# To add or override device-specific update steps in conf.d/zz-*.local.toml:
 # - Either implement [tasks."global:update-tools:local"] to append extra steps,
 # - Or override [tasks."global:update-tools"] to customize the entire sequence.
-[tasks."global:update-tools"]
-description = "Update global tools, package managers, and agent extensions"
-run = [
-  { task = "global:update-tools:mise" },
-  { task = "global:update-tools:pnpm" },
-  { task = "global:update-tools:uv" },
-  { task = "global:update-tools:pi" },
-  { task = "global:update-tools:local" },
-]
 
 [tasks."global:update-tools:mise"]
 description = "Update global mise-managed tools and prune unused versions"
@@ -39,7 +32,7 @@ run = '"{{mise_bin}}" exec -- pi update --extensions'
 
 # No-op hook for device-specific updates.
 [tasks."global:update-tools:local"]
-description = "No-op hook for device-specific updates (implement this or override global:update-tools in config.local.toml)"
+description = "No-op hook for device-specific updates (implement this or override global:update-tools in conf.d/zz-*.local.toml)"
 hide = true
 silent = true
 run = "exit 0"

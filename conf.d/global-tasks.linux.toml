@@ -1,0 +1,23 @@
+# Linux/WSL2 global tasks and platform-specific subtasks for global-tasks.toml.
+
+# Linux/WSL2 side update tools task
+[tasks."global:update-tools"]
+description = "Update APT packages, global tools, and agent extensions"
+run = [
+  { task = "global:update-tools:apt" },
+  { task = "global:update-tools:mise" },
+  { task = "global:update-tools:pnpm" },
+  { task = "global:update-tools:uv" },
+  { task = "global:update-tools:pi" },
+  { task = "global:update-tools:local" },
+]
+
+[tasks."global:update-tools:apt"]
+description = "Update APT package index, upgrade installed packages, and clean up unused packages"
+raw = true
+run = [
+  "sudo apt-get update",
+  "sudo apt-get upgrade -y",
+  "sudo apt-get autoremove -y",
+  "sudo apt-get autoclean",
+]
