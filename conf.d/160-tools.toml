@@ -26,6 +26,7 @@ fd = "latest"
 markdownlint-cli2 = "latest"
 sqlite = "latest"
 "npm:agent-browser" = { version = "latest", npm_args = "--ignore-scripts=false" }
+"npm:agent-desktop" = { version = "latest", allow_builds = ["agent-desktop"] }
 "npm:@googleworkspace/cli" = { version = "latest", npm_args = "--ignore-scripts=false" }
 # Allow future OpenCLI releases without provenance: https://github.com/jackwener/OpenCLI/issues/2622
 "npm:@jackwener/opencli" = { version = "latest", npm_args = "--ignore-scripts=false", trust_policy_excludes = ["@jackwener/opencli"] }
