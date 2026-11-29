@@ -1,6 +1,6 @@
 [tasks.bootstrap]
 hide = true
-depends = ["export-env"]
+run = [{ task = "export-env" }]
 # can't add cua-driver installation via official script as it relies on D drive installation
 
 [tasks.export-env]
