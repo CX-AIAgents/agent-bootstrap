@@ -99,6 +99,8 @@ mise run global:update-tools
 ```
 
 > On Windows, run `global:update-tools` task on Windows Powershell instead of Powershell 7, so that PowerShell 7 update is not blocked by scoop running on PowerShell itself.
+>
+> If the `desktop` profile is enabled on Windows, `mise bootstrap` also registers the daily `Mise Global Tools Update` scheduled task automatically so that you don't need to run `mise run global:update-tools` manually. Logs are stored in `%LOCALAPPDATA%\mise-update-tools\logs`.
 
 ## What are not tracked
 

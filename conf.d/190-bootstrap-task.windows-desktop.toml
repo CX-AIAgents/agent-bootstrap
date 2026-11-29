@@ -1,0 +1,48 @@
+[tasks.bootstrap]
+hide = true
+run = [
+  { task = "export-env" },
+  { task = "register-update-tools-task" },
+]
+
+[tasks.register-update-tools-task]
+description = "Register or update the daily Windows Scheduled Task for global:update-tools"
+hide = true
+dir = "{{mise_config_dir}}" # Global config's default task dir ({{config_root}}) is $HOME, not the mise config directory.
+shell = "powershell -NoLogo -NoProfile -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+
+$taskName = 'Mise Global Tools Update'
+$conhost = Join-Path $env:SystemRoot 'System32\conhost.exe'
+$psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$scriptPath = Join-Path (Get-Location) 'conf.d\dotfiles\scripts\update-tools-scheduled.ps1'
+
+if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+  throw "Scheduled update script not found: $scriptPath"
+}
+
+$args = "`"$psExe`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
+$action = New-ScheduledTaskAction -Execute $conhost -Argument $args -WorkingDirectory $HOME
+
+$trigger = New-ScheduledTaskTrigger -Daily -At '06:00'
+$trigger.RandomDelay = 'PT1M'
+
+$settings = New-ScheduledTaskSettingsSet `
+  -StartWhenAvailable `
+  -AllowStartIfOnBatteries `
+  -DontStopIfGoingOnBatteries `
+  -ExecutionTimeLimit (New-TimeSpan -Hours 1) `
+  -MultipleInstances IgnoreNew
+
+Register-ScheduledTask `
+  -TaskName $taskName `
+  -TaskPath '\' `
+  -Description 'Run mise global:update-tools once daily in a minimized standalone console.' `
+  -Action $action `
+  -Trigger $trigger `
+  -Settings $settings `
+  -Force | Out-Null
+
+Write-Host "Registered scheduled task '\$taskName' -> $scriptPath"
+'''
