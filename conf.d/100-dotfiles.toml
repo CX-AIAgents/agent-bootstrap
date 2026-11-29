@@ -1,7 +1,8 @@
 [dotfiles]
 # enable ctrl+backspace to delete word in Pi Coding Agent
 "~/.pi/agent/keybindings.json/word-delete" = { source = "dotfiles/ai-agent-config/pi-keybindings.json", merge = true }
-"~/.pi/agent/models.json/astra-context" = { source = "dotfiles/ai-agent-config/pi-models.json", merge = true }
+"~/.pi/agent/models.json/astra-context" = { source = "dotfiles/ai-agent-config/pi-models-astra-context.json", merge = true }
+"~/.pi/agent/models.json/zai-endpoint" = { source = "dotfiles/ai-agent-config/pi-models-zai-endpoint.json", merge = true }
 
 # Codex shared settings (enforced) and initial defaults (seeded when missing)
 "~/.codex/config.toml/shared" = { source = "dotfiles/ai-agent-config/codex-config.toml", merge = true }

@@ -1,8 +1,5 @@
 {
   "providers": {
-    "zai": {
-      "baseUrl": "https://open.bigmodel.cn/api/paas/v4/"
-    },
     "openai": {
       "modelOverrides": {
         "gpt-6-astra": {
