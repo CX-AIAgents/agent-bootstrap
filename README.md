@@ -56,7 +56,7 @@ Use VSCode to open this repo, and do following customize:
    1. [`.env_var.template`](conf.d\dotfiles\.env_var.template): copy `.env_var.template` into `.env_var` at the same folder, and add any API keys.
    2. [`.env_var.windows.template`](conf.d\dotfiles\.env_var.windows.template): same as above, but for windows only.
    3. [`elyterminal-profiles.json.template`](conf.d\dotfiles\terminal\elyterminal-profiles.json.template): copy into `elyterminal-profiles.json` and add your own terminal profiles.
-3. Finally, add any `conf.d/zz-*.local.toml` (where `zz` prefix make sure it is loaded after non-local files) to customize any settings for this current device, without being tracked by git
+3. Finally, add any `conf.d/zz-*.<os>.local.toml` (such as `conf.d/zz-tools.linux.local.toml` or `conf.d/zz-tools.windows.local.toml`, so `mise` loads it in the final env-local bucket after `.linux.toml`/`.windows.toml` fragments) to customize settings for this current device without being tracked by git.
 
 ### 3. Run `mise bootstrap`
 
@@ -101,6 +101,8 @@ mise run global:update-tools
 > On Windows, run `global:update-tools` task on Windows Powershell instead of Powershell 7, so that PowerShell 7 update is not blocked by scoop running on PowerShell itself.
 >
 > If the `desktop` profile is enabled on Windows, `mise bootstrap` also registers the daily `Mise Global Tools Update` scheduled task automatically so that you don't need to run `mise run global:update-tools` manually. Logs are stored in `%LOCALAPPDATA%\mise-update-tools\logs`.
+>
+> On Linux systems with an active `systemd --user` manager, `mise bootstrap` registers the daily `05:10` `dev.mise.update-tools-daily.timer` unit automatically (and skips it cleanly on environments without `systemd`, such as default WSL2). Inspect runs via `journalctl --user -u dev.mise.update-tools.service`.
 
 ## What are not tracked
 
