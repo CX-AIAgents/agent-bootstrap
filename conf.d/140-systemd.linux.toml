@@ -1,0 +1,20 @@
+# Daily systemd user timer and oneshot service for updating global tools.
+# Skipped automatically when no systemd user manager is available (e.g., default WSL2 or containers).
+
+[bootstrap.linux.systemd.units.update-tools]
+description = "Update global tools and agent extensions"
+type = "oneshot"
+after = ["network-online.target"]
+wants = ["network-online.target"]
+working_directory = "~"
+exec_start = "/usr/bin/zsh -lc '~/.local/bin/mise run global:update-tools'"
+standard_output = "journal"
+standard_error = "journal"
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.update-tools-daily]
+description = "Run daily global tools update at 05:10"
+on_calendar = "*-*-* 05:10:00"
+persistent = true
+unit = "update-tools"
