@@ -98,6 +98,8 @@ To upgrade all installed tools:
 mise run global:update-tools
 ```
 
+> On Windows, run `global:update-tools` task on Windows Powershell instead of Powershell 7, so that PowerShell 7 update is not blocked by scoop running on PowerShell itself.
+
 ## What are not tracked
 
 This repo can track many things but the following are so not tracked by design:
