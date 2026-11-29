@@ -1,4 +1,5 @@
 *.toml text eol=lf
 *.zsh text eol=lf
+*.conf text eol=lf
 tests/linux/*.sh text eol=lf
 .env_var* text eol=lf
