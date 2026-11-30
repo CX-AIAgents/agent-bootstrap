@@ -9,5 +9,8 @@
 "~/.codex/config.toml/permissions" = { source = "dotfiles/ai-agent-config/codex-permissions.toml", merge = true }
 "~/.codex/config.toml/defaults" = { source = "dotfiles/ai-agent-config/codex-defaults.toml", merge = "missing" }
 
+# Antigravity CLI shared permissions (--dangerously-skip-permissions equivalent)
+"~/.gemini/antigravity-cli/settings.json/permissions" = { source = "dotfiles/ai-agent-config/agy-permissions.json", merge = true }
+
 # Tmux / PSMux shared base configuration
 "~/.tmux.conf/base" = { source = "dotfiles/terminal/tmux.conf", template = "tera" }
