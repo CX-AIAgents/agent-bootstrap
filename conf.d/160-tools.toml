@@ -31,14 +31,23 @@ sqlite = "latest"
 # Allow future OpenCLI releases without provenance: https://github.com/jackwener/OpenCLI/issues/2622
 "npm:@jackwener/opencli" = { version = "latest", npm_args = "--ignore-scripts=false", trust_policy_excludes = ["@jackwener/opencli"] }
 "npm:@officecli/officecli" = { version = "latest", npm_args = "--ignore-scripts=false" }
-"pypi:ast-outline" = { version = "latest", python = "3.14" } # tree-sitter 0.26.0 has no Python 3.15 wheels.
+"pypi:ast-outline" = { version = "latest", python = "3.14" }  # tree-sitter 0.26.0 has no Python 3.15 wheels.
 "pypi:jina-cli" = "latest"
 "pypi:ninja" = "latest"
 "pypi:yt-dlp" = { version = "latest", extras = "default" }
-"pypi:tools-registry" = { version = "latest", extras = "proxy", python = "3.13" } # treg
+"pypi:tools-registry" = { version = "latest", extras = "proxy", python = "3.13" }  # treg
 "github:redhat-et/ripwire" = "latest"
 "conda:mediainfo" = "latest"
 "github:vshulcz/deja-vu" = "latest"
+
+[env]
+# Prevent Antigravity CLI's background auto-updater from modifying mise-managed installs
+AGY_CLI_DISABLE_AUTO_UPDATE = "1"
+# Disable OfficeCLI auto install skill on update
+OFFICECLI_NO_AUTO_INSTALL = "1"
+# Disable CUA driver auto install skill on update
+CUA_DRIVER_NO_CONNECT = "1"
+CUA_DRIVER_RS_TELEMETRY_ENABLED = "0"
 
 [settings]
 java.shorthand_vendor = "liberica"
