@@ -10,7 +10,6 @@ run = [
   { task = "global:update-tools:uv" },
   { task = "global:update-tools:pi" },
   { task = "global:update-tools:cua" },
-  { task = "global:update-tools:service-restart" },
   { task = "global:update-tools:local" },
 ]
 
@@ -35,24 +34,5 @@ if (Get-Command cua-driver -ErrorAction SilentlyContinue) {
   if ($LASTEXITCODE -ne 0) { throw "cua-driver update failed with exit code $LASTEXITCODE" }
 } else {
   Write-Host 'Skipping cua-driver update (not installed)'
-}
-'''
-
-[tasks."global:update-tools:service-restart"]
-description = "Restart active mise user services after global tool updates"
-shell = "powershell -NoLogo -NoProfile -Command"
-run = '''
-$ErrorActionPreference = 'Stop'
-$task = Get-ScheduledTask -TaskPath '\mise\' -TaskName 't3code' -ErrorAction SilentlyContinue
-if ($task -and $task.State -eq 'Running') {
-  Stop-ScheduledTask -TaskPath '\mise\' -TaskName 't3code'
-  $deadline = (Get-Date).AddSeconds(10)
-  while ((Get-Date) -lt $deadline -and (Get-ScheduledTask -TaskPath '\mise\' -TaskName 't3code').State -eq 'Running') {
-    Start-Sleep -Milliseconds 200
-  }
-  Start-ScheduledTask -TaskPath '\mise\' -TaskName 't3code'
-  Write-Host 'Restarted scheduled task \mise\t3code'
-} else {
-  Write-Host 'Skipping \mise\t3code restart (not running)'
 }
 '''
