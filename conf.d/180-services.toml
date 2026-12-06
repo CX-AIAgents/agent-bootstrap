@@ -1,0 +1,23 @@
+# Shared user services that depend on mise-managed tools (bootstrap step 18).
+# Platform variants override entries whose launcher command is OS-specific.
+
+# Variables that likely need to be overridden per device
+[vars]
+# Default T3 Code server port.
+t3code_port = 3773
+
+[env]
+# `[bootstrap.services]` does not evaluate Tera templates, so pass the configured
+# port through mise's templated environment (read natively by `t3 serve`).
+T3CODE_PORT = "{{ vars.t3code_port }}"
+
+[bootstrap.services.t3code]
+scope = "user"
+description = "T3 Code server on the private LAN"
+requires_tools = true
+working_directory = "~"
+# Setting environment routes Windows Task Scheduler through `mise bootstrap __service-exec`,
+# hiding the console window and confining child processes in a Windows Job Object.
+environment = { T3CODE_LAN = "1" }
+command = "mise exec -- t3 serve --lan"
+restart = "on-failure"

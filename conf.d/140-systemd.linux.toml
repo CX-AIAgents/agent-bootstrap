@@ -1,10 +1,5 @@
-# Shared Linux systemd user services and timers.
+# Daily systemd user timer and oneshot service for updating global tools.
 # Skipped automatically when no systemd user manager is available (e.g., default WSL2 or containers).
-
-# Variables that likely need to be overriden per device
-[vars]
-# Default T3 Code server port.
-t3code_port = 3773
 
 [bootstrap.linux.systemd.units.update-tools]
 description = "Update global tools and agent extensions"
@@ -23,17 +18,3 @@ description = "Run daily global tools update at 05:10"
 on_calendar = "*-*-* 05:10:00"
 persistent = true
 unit = "update-tools"
-
-[bootstrap.linux.systemd.units.t3code]
-description = "T3 Code server on the private LAN"
-after = ["network-online.target"]
-wants = ["network-online.target"]
-working_directory = "~"
-environment = { HOME = "%h" }
-exec_start = "/usr/bin/zsh -lc 'exec ~/.local/bin/mise exec -- t3 serve --lan --port {{ vars.t3code_port }}'"
-restart = "on-failure"
-restart_sec = "15s"
-timeout_stop_sec = "30s"
-# Foreground serve prints a pairing token and QR code to stdout.
-standard_output = "null"
-standard_error = "journal"

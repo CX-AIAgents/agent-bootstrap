@@ -65,4 +65,4 @@ Within each bucket, configs are loaded alphabetically.
 ### Merging and Local Override Notes
 
 - Do not put plain `conf.d/*.local.toml` files without an env suffix (such as `conf.d/zz-tools.local.toml`) when overriding tracked OS or profile configs. Because mise treats them as base `conf.d/*.toml` files, they load before `config.toml` and before `conf.d/*.<os>.toml`. Use root `config.local.toml` or env-scoped `conf.d/zz-*.<os>.local.toml` (or `.desktop.local.toml` / `.<os>-desktop.local.toml`) instead.
-- `[vars]`, `[tools]`, and `[tasks]` merge by key across loaded files, with later files winning on the same key. But not all fields are merged by key, such as `[bootstrap.linux.systemd.units.<name>]`. Redeclaring the same `<name>` unit replaces the whole unit rather than merging keys inside it.
+- `[vars]`, `[tools]`, and `[tasks]` merge by key across loaded files, with later files winning on the same key. But not all fields are merged by key, such as `[bootstrap.services.<name>]` and `[bootstrap.linux.systemd.units.<name>]`. Redeclaring the same `<name>` entry replaces the whole declaration rather than merging keys inside it.
