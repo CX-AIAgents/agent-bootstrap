@@ -3,6 +3,8 @@ hide = true
 run = [
   { task = "export-mise-env" },
   { task = "export-env" },
+  { task = "register-update-tools-task" },
+  { task = "register-t3code-task" },
 ]
 # can't add cua-driver installation via official script as it relies on D drive installation
 
@@ -147,4 +149,91 @@ foreach ($prop in ($envMap.PSObject.Properties | Sort-Object Name)) {
 }
 
 Write-Host "Done. Set $setCount user env var(s); $unchangedCount already unchanged. Restart terminals/apps to pick up changes."
+'''
+
+[tasks.register-update-tools-task]
+description = "Register or update the daily Windows Scheduled Task for global:update-tools"
+hide = true
+dir = "{{mise_config_dir}}" # Global config's default task dir ({{config_root}}) is $HOME, not the mise config directory.
+shell = "powershell -NoLogo -NoProfile -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+
+$taskName = 'Mise Global Tools Update'
+$conhost = Join-Path $env:SystemRoot 'System32\conhost.exe'
+$psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$scriptPath = Join-Path (Get-Location) 'conf.d\dotfiles\scripts\update-tools-scheduled.ps1'
+
+if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+  throw "Scheduled update script not found: $scriptPath"
+}
+
+$args = "`"$psExe`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
+$action = New-ScheduledTaskAction -Execute $conhost -Argument $args -WorkingDirectory $HOME
+
+$trigger = New-ScheduledTaskTrigger -Daily -At '06:00'
+$trigger.RandomDelay = 'PT1M'
+
+$settings = New-ScheduledTaskSettingsSet `
+  -StartWhenAvailable `
+  -AllowStartIfOnBatteries `
+  -DontStopIfGoingOnBatteries `
+  -ExecutionTimeLimit (New-TimeSpan -Hours 1) `
+  -MultipleInstances IgnoreNew
+
+Register-ScheduledTask `
+  -TaskName $taskName `
+  -TaskPath '\' `
+  -Description 'Run mise global:update-tools once daily in a minimized standalone console.' `
+  -Action $action `
+  -Trigger $trigger `
+  -Settings $settings `
+  -Force | Out-Null
+
+Write-Host "Registered scheduled task '\$taskName' -> $scriptPath"
+'''
+
+[tasks.register-t3code-task]
+description = "Register or update the logon Windows Scheduled Task for T3 Code server"
+hide = true
+dir = "{{mise_config_dir}}" # Global config's default task dir ({{config_root}}) is $HOME, not the mise config directory.
+shell = "powershell -NoLogo -NoProfile -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+
+$taskName = 'Mise T3 Code Server'
+$port = {{ vars.t3code_port }}
+$conhost = Join-Path $env:SystemRoot 'System32\conhost.exe'
+$psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$scriptPath = Join-Path (Get-Location) 'conf.d\dotfiles\scripts\t3code-scheduled.ps1'
+
+if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
+  throw "Scheduled t3code script not found: $scriptPath"
+}
+
+$args = "--headless `"$psExe`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`" -Port $port"
+$action = New-ScheduledTaskAction -Execute $conhost -Argument $args -WorkingDirectory $HOME
+
+$userId = if ($env:USERDOMAIN) { "$env:USERDOMAIN\$env:USERNAME" } else { $env:USERNAME }
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User $userId
+
+$settings = New-ScheduledTaskSettingsSet `
+  -StartWhenAvailable `
+  -AllowStartIfOnBatteries `
+  -DontStopIfGoingOnBatteries `
+  -ExecutionTimeLimit ([TimeSpan]::Zero) `
+  -MultipleInstances IgnoreNew `
+  -RestartCount 3 `
+  -RestartInterval (New-TimeSpan -Minutes 1)
+
+Register-ScheduledTask `
+  -TaskName $taskName `
+  -TaskPath '\' `
+  -Description 'Run T3 Code server on the private LAN in a headless standalone console.' `
+  -Action $action `
+  -Trigger $trigger `
+  -Settings $settings `
+  -Force | Out-Null
+
+Write-Host "Registered scheduled task '\$taskName' (port $port) -> $scriptPath"
 '''

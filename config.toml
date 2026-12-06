@@ -1,3 +1,9 @@
 # Shared mise settings.
 [settings.self_update]
 auto = true
+
+# Shared variables that may be overridden per device in config.local.toml
+# or conf.d/zz-*.<os>.local.toml.
+[vars]
+# Default T3 Code server port.
+t3code_port = 3773

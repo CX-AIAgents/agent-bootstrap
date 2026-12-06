@@ -1,11 +1,6 @@
 # Shared Linux systemd user services and timers.
 # Skipped automatically when no systemd user manager is available (e.g., default WSL2 or containers).
 
-# Variables that likely need to be overriden per device
-[vars]
-# Default T3 Code server port.
-t3code_port = 3773
-
 [bootstrap.linux.systemd.units.update-tools]
 description = "Update global tools and agent extensions"
 type = "oneshot"
