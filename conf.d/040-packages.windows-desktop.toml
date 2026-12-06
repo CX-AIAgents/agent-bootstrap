@@ -10,6 +10,7 @@ run = "mise run --skip-tools add-scoop-buckets"
 "scoop:backit/elyterminal" = "latest"
 "scoop:extras/openidea" = "latest"
 "scoop:extras/mpc-hc-fork" = "latest"
+"scoop:extras/t3code" = "latest"
 
 [tasks.add-scoop-buckets]
 description = "Ensure custom Scoop buckets are added before installing packages"
