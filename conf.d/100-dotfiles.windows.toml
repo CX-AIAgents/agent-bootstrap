@@ -4,6 +4,7 @@
 description = "Seed missing local dotfile templates and stage PowerShell $PROFILE before applying dotfiles"
 run = [
   "mise run --skip-tools seed-winget-settings",
+  "mise run --skip-tools seed-elyterminal-profiles",
   "mise run --skip-tools stage-pwsh-profile",
 ]
 
@@ -22,6 +23,19 @@ $template = Join-Path (Get-Location) 'conf.d/dotfiles/winget-settings.json.templ
 $target = Join-Path (Get-Location) 'conf.d/dotfiles/winget-settings.json'
 if (-not (Test-Path -LiteralPath $target)) {
   Copy-Item -LiteralPath $template -Destination $target
+}
+'''
+
+[tasks.seed-elyterminal-profiles]
+description = "Create empty elyterminal-profiles.json if missing (see elyterminal-profiles.json.template for examples)"
+hide = true
+dir = "{{mise_config_dir}}" # Global config's default task dir ({{config_root}}) is $HOME, not the mise config directory.
+shell = "pwsh -NoLogo -NoProfile -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+$target = Join-Path (Get-Location) 'conf.d/dotfiles/terminal/elyterminal-profiles.json'
+if (-not (Test-Path -LiteralPath $target)) {
+  Set-Content -LiteralPath $target -Value '{}' -Encoding utf8NoBOM
 }
 '''
 
@@ -59,4 +73,8 @@ if (Test-Path -LiteralPath $staged) {
 "~/.config/starship.toml/defaults" = { source = "dotfiles/terminal/starship.toml", merge = "missing" }
 "~/.pi/agent/settings.json/shell-path" = { source = "dotfiles/ai-agent-config/pi-settings.windows.json", template = "tera", merge = true }
 "~/.codex/config.toml/windows" = { source = "dotfiles/ai-agent-config/codex-config.windows.toml", merge = true }
+# ELYTerminal settings: enforced base config, seeded-once defaults, and local untracked profiles
+"~/AppData/Roaming/ELYTerminal/settings.json/base" = { source = "dotfiles/terminal/elyterminal-settings.json", merge = true }
+"~/AppData/Roaming/ELYTerminal/settings.json/defaults" = { source = "dotfiles/terminal/elyterminal-defaults.json", merge = "missing" }
+"~/AppData/Roaming/ELYTerminal/settings.json/profiles" = { source = "dotfiles/terminal/elyterminal-profiles.json", merge = true }
 # "~/AppData/Local/Packages/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe/LocalState/settings.json/winget-settings" = { source = "dotfiles/winget-settings.json", merge = true, format = "jsonc" } # disabled for now, I think winget should be simiar situation to scoop, where it should be already preconfigured correctly before running mise bootstrap
