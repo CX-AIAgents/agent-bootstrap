@@ -9,6 +9,7 @@ run = [
   { task = "global:update-tools:pnpm" },
   { task = "global:update-tools:uv" },
   { task = "global:update-tools:pi" },
+  { task = "global:update-tools:systemd-restart" },
   { task = "global:update-tools:local" },
 ]
 
@@ -20,4 +21,11 @@ run = [
   "sudo apt-get upgrade -y",
   "sudo apt-get autoremove -y",
   "sudo apt-get autoclean",
+]
+
+[tasks."global:update-tools:systemd-restart"]
+description = "Restart active systemd user services after global tool updates"
+skip_if = "! systemctl --user show-environment"
+run = [
+  "systemctl --user try-restart dev.mise.t3code.service",
 ]
