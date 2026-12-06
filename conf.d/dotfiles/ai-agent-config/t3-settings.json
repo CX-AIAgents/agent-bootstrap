@@ -1,0 +1,32 @@
+{
+  "favorites": [
+    {
+      "provider": "antigravity",
+      "model": "gemini-4-neon"
+    },
+    {
+      "provider": "codex",
+      "model": "gpt-6.2-astra"
+    },
+    {
+      "provider": "pi",
+      "model": "deepseek/deepseek-flash"
+    }
+  ],
+  "providerInstances": {
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": false
+    },
+    "antigravity": {
+      "driver": "antigravity",
+      "displayName": "Antigravity",
+      "enabled": true
+    },
+    "pi": {
+      "driver": "pi",
+      "displayName": "Pi",
+      "enabled": true
+    }
+  }
+}

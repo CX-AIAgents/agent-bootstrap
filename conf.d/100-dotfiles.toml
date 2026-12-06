@@ -12,5 +12,8 @@
 # Antigravity CLI shared permissions (--dangerously-skip-permissions equivalent)
 "~/.gemini/antigravity-cli/settings.json/permissions" = { source = "dotfiles/ai-agent-config/agy-permissions.json", merge = true }
 
+# T3 Code shared settings (enabled providers and favorite models)
+"~/.t3/userdata/settings.json/shared" = { source = "dotfiles/ai-agent-config/t3-settings.json", merge = true }
+
 # Tmux / PSMux shared base configuration
 "~/.tmux.conf/base" = { source = "dotfiles/terminal/tmux.conf", template = "tera" }
