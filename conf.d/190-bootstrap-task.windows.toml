@@ -1,6 +1,9 @@
 [tasks.bootstrap]
 hide = true
-run = [{ task = "export-env" }]
+run = [
+  { task = "export-mise-env" },
+  { task = "export-env" },
+]
 # can't add cua-driver installation via official script as it relies on D drive installation
 
 [tasks.export-env]
@@ -66,5 +69,82 @@ foreach ($envFile in $envFiles) {
     $setCount++
   }
 }
+Write-Host "Done. Set $setCount user env var(s); $unchangedCount already unchanged. Restart terminals/apps to pick up changes."
+'''
+
+[tasks.export-mise-env]
+description = "Export global mise [env] variables into persistent Windows user environment variables"
+hide = true
+dir = "{{mise_config_dir}}" # Global config's default task dir ({{config_root}}) is $HOME, not the mise config directory.
+shell = "pwsh -NoLogo -NoProfile -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+
+# Resolve the global mise config root (and its symlink target, if linked) so only global [env] entries are exported.
+$configDir = [System.IO.Path]::GetFullPath((Get-Location).Path).TrimEnd('\')
+$allowedRoots = [System.Collections.Generic.List[string]]::new()
+$allowedRoots.Add($configDir)
+$configItem = Get-Item -LiteralPath $configDir
+if ($configItem.LinkTarget) {
+  $resolvedTarget = $configItem.ResolveLinkTarget($true)
+  if ($null -ne $resolvedTarget) {
+    $resolvedDir = [System.IO.Path]::GetFullPath($resolvedTarget.FullName).TrimEnd('\')
+    if (-not $allowedRoots.Contains($resolvedDir)) {
+      $allowedRoots.Add($resolvedDir)
+    }
+  }
+}
+
+$miseBin = '{{mise_bin}}'
+$global:LASTEXITCODE = 0
+$rawJson = & $miseBin -C $configDir env --json-extended
+if ($LASTEXITCODE -ne 0) {
+  throw "mise env --json-extended failed with exit code $LASTEXITCODE"
+}
+
+$jsonText = ($rawJson -join "`n").Trim()
+$envMap = if ($jsonText) { $jsonText | ConvertFrom-Json } else { [pscustomobject]@{} }
+
+$setCount = 0
+$unchangedCount = 0
+foreach ($prop in ($envMap.PSObject.Properties | Sort-Object Name)) {
+  $name = $prop.Name
+  $entry = $prop.Value
+
+  # Skip PATH, tool-injected vars (e.g. JAVA_HOME), and any non-global sources.
+  if ($name -ieq 'PATH') { continue }
+  if (-not [string]::IsNullOrWhiteSpace([string]$entry.tool)) { continue }
+  if ([string]::IsNullOrWhiteSpace([string]$entry.source)) { continue }
+
+  $sourcePath = [System.IO.Path]::GetFullPath([string]$entry.source)
+  $isGlobalSource = $false
+  foreach ($root in $allowedRoots) {
+    if ($sourcePath.StartsWith("$root\", [System.StringComparison]::OrdinalIgnoreCase)) {
+      $isGlobalSource = $true
+      break
+    }
+  }
+  if (-not $isGlobalSource) { continue }
+
+  $value = if ($null -eq $entry.value) { '' } else { [string]$entry.value }
+  if ($value -eq '') {
+    Write-Warning "Skipping ${name}: Windows user env vars cannot store empty strings"
+    continue
+  }
+
+  $currentValue = [Environment]::GetEnvironmentVariable($name, 'User')
+  if ($null -ne $currentValue -and $currentValue -ceq $value) {
+    Write-Host "Unchanged user env var: $name"
+    $unchangedCount++
+    continue
+  }
+
+  [Environment]::SetEnvironmentVariable($name, $value, 'User')
+  Set-Item -Path "Env:$name" -Value $value
+  Write-Host "Set user env var: $name"
+  $setCount++
+}
+
 Write-Host "Done. Set $setCount user env var(s); $unchangedCount already unchanged. Restart terminals/apps to pick up changes."
 '''

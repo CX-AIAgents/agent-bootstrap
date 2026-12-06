@@ -43,3 +43,12 @@ sqlite = "latest"
 
 [settings]
 java.shorthand_vendor = "liberica"
+
+[env]
+# Disable OfficeCLI auto install skill on update
+OFFICECLI_NO_AUTO_INSTALL = "1"
+# Disable CUA driver auto install skill on update (put it here in case if we need cua-driver on other OS)
+CUA_DRIVER_NO_CONNECT = "1"
+CUA_DRIVER_RS_TELEMETRY_ENABLED = "0"
+# Prevent Antigravity CLI's background auto-updater from modifying mise-managed installs
+AGY_CLI_DISABLE_AUTO_UPDATE = "1"

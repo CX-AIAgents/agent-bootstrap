@@ -1,6 +1,7 @@
 [tasks.bootstrap]
 hide = true
 run = [
+  { task = "export-mise-env" },
   { task = "export-env" },
   { task = "register-update-tools-task" },
 ]
