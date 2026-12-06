@@ -1,5 +1,4 @@
-# Shared user services that depend on mise-managed tools (bootstrap step 18).
-# Platform variants override entries whose launcher command is OS-specific.
+# Shared long running user services
 
 # Variables that likely need to be overridden per device
 [vars]
@@ -7,8 +6,8 @@
 t3code_port = 3773
 
 [env]
-# `[bootstrap.services]` does not evaluate Tera templates, so pass the configured
-# port through mise's templated environment (read natively by `t3 serve`).
+# `[bootstrap.services]` does not evaluate Tera templates,
+# so pass it as T3CODE_PORT (read natively by `t3 serve`).
 T3CODE_PORT = "{{ vars.t3code_port }}"
 
 [bootstrap.services.t3code]
