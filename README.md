@@ -56,7 +56,8 @@ Use VSCode to open this repo, and do following customize:
    1. [`.env_var.template`](conf.d\dotfiles\.env_var.template): copy `.env_var.template` into `.env_var` at the same folder, and add any API keys.
    2. [`.env_var.windows.template`](conf.d\dotfiles\.env_var.windows.template): same as above, but for windows only.
    3. [`elyterminal-profiles.json.template`](conf.d\dotfiles\terminal\elyterminal-profiles.json.template): copy into `elyterminal-profiles.json` and add your own terminal profiles.
-3. Finally, add any `conf.d/zz-*.<os>.local.toml` (such as `conf.d/zz-tools.linux.local.toml` or `conf.d/zz-tools.windows.local.toml`, so `mise` loads it in the final env-local bucket after `.linux.toml`/`.windows.toml` fragments) to customize settings for this current device without being tracked by git.
+3. Finally, add any `conf.d/zz-*.<os>.local.toml` to customize settings for this current device without being tracked by git.
+    - Including `[vars]`
 
 ### 3. Run `mise bootstrap`
 

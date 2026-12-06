@@ -1,6 +1,8 @@
 # Bootstrap Config Directory
 
-By default, mise [`config.toml`](../config.toml) reads this directory and merge the configs
+By default, mise [`config.toml`](../config.toml) reads this directory and merges the configs.
+
+## Bootstrap Execution Order
 
 Be aware of the `mise bootstrap` execution ordering, based on [Run Order](https://mise.jdx.dev/bootstrap.html#how-it-runs):
 
@@ -30,3 +32,37 @@ Be aware of the `mise bootstrap` execution ordering, based on [Run Order](https:
 
 The execution order is not bounded to the ordering of the file numbers.
 In fact, the file numbers in this directory are just a reminder of the actual order above.
+
+## Config Loading Order
+
+`mise config ls` can tell the exact active list on the current machine (top to bottom, lowest to highest precedence).
+
+In general the order from lowest to highest precedence would be:
+
+<!-- markdownlint-disable MD029 -->
+No environment selection first:
+
+1. `conf.d/*.toml` (includes plain `conf.d/*.local.toml` without an env suffix)
+2. `config.toml`
+
+For each activated environment selection (e.g. `<os>`, `desktop`, `<os>-desktop`, from left to right):
+
+3. `conf.d/*.<env>.toml`
+4. `config.<env>.toml`
+
+Then:
+
+5. `config.local.toml`
+
+Again for each activated environment selection (e.g. `<os>`, `desktop`, `<os>-desktop`, from left to right):
+
+6. `conf.d/*.<env>.local.toml`
+7. `config.<env>.local.toml`
+<!-- markdownlint-enable MD029 -->
+
+Within each bucket, configs are loaded alphabetically.
+
+### Merging and Local Override Notes
+
+- Do not put plain `conf.d/*.local.toml` files without an env suffix (such as `conf.d/zz-tools.local.toml`) when overriding tracked OS or profile configs. Because mise treats them as base `conf.d/*.toml` files, they load before `config.toml` and before `conf.d/*.<os>.toml`. Use root `config.local.toml` or env-scoped `conf.d/zz-*.<os>.local.toml` (or `.desktop.local.toml` / `.<os>-desktop.local.toml`) instead.
+- `[vars]`, `[tools]`, and `[tasks]` merge by key across loaded files, with later files winning on the same key. But not all fields are merged by key, such as `[bootstrap.linux.systemd.units.<name>]`. Redeclaring the same `<name>` unit replaces the whole unit rather than merging keys inside it.
