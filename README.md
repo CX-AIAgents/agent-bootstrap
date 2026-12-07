@@ -100,10 +100,6 @@ mise run global:update-tools
 ```
 
 > On Windows, run `global:update-tools` task on Windows Powershell instead of Powershell 7, so that PowerShell 7 update is not blocked by scoop running on PowerShell itself.
->
-> On Windows, `mise bootstrap` also registers two Windows Scheduled Tasks automatically: `Mise Global Tools Update` (daily, logs in `%LOCALAPPDATA%\mise-update-tools\logs`) and `Mise T3 Code Server` (at logon, headless, stderr logs in `%LOCALAPPDATA%\mise-t3code\logs`).
->
-> On Linux systems with an active `systemd --user` manager, `mise bootstrap` registers the daily `05:10` `dev.mise.update-tools-daily.timer` unit automatically (and skips it cleanly on environments without `systemd`, such as default WSL2). Inspect runs via `journalctl --user -u dev.mise.update-tools.service`.
 
 ## What are not tracked
 

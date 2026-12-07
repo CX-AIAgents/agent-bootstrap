@@ -4,7 +4,7 @@ run = [
   { task = "export-mise-env" },
   { task = "export-env" },
   { task = "register-update-tools-task" },
-  { task = "register-t3code-task" },
+  # { task = "register-t3code-task" }, # disable for now, let the windows app handle it
 ]
 # can't add cua-driver installation via official script as it relies on D drive installation
 
