@@ -32,3 +32,42 @@ timeout_stop_sec = "30s"
 # Foreground serve prints a pairing token and QR code to stdout.
 standard_output = "null"
 standard_error = "journal"
+
+# Codex app-server with remote control directly supervised by systemd (Option 1).
+# Uses two hidden Codex CLI flags (internal to codex-app-server-daemon, also relied on by community tools):
+# - --remote-control: enables the outbound remote-control relay on the canonical Unix socket (~/.codex/app-server-control/app-server-control.sock).
+# - --managed-daemon: snapshots loaded threads and interrupted turns to ~/.codex/app-server-daemon/loaded-threads.json on SIGTERM
+#   for automatic continuation on restart, raises RLIMIT_NOFILE, and routes tracing logs to ~/.codex/app-server-daemon/app-server.stderr.log.
+# Use `codex remote-control pair` to pair devices, and manage start/stop with `systemctl --user`.
+[bootstrap.linux.systemd.units.codex-remote-control]
+description = "Codex app-server with remote control enabled"
+after = ["network-online.target"]
+wants = ["network-online.target"]
+working_directory = "~"
+environment = { HOME = "%h" }
+exec_start_pre = ["/usr/bin/install -d -m 700 %h/.codex/app-server-daemon"]
+exec_start = "/usr/bin/zsh -lc 'exec ~/.local/bin/mise exec -- codex app-server --remote-control --managed-daemon --listen unix://'"
+restart = "on-failure"
+restart_sec = "15s"
+# Give in-flight turns up to 60s to drain cleanly on SIGTERM before systemd forces exit (matching Codex's default shutdownGraceSeconds).
+timeout_stop_sec = "60s"
+standard_output = "journal"
+standard_error = "journal"
+
+# Fallback (Option 2): public CLI managed-daemon wrapper with no hidden flags.
+# Pair this with `codex app-server daemon update --from-cli --yes` in global:update-tools:systemd-restart.
+# Trade-offs: systemd cannot auto-restart a crashed detached PID, and updates copy binaries under ~/.codex/packages/app-server-daemon.
+# [bootstrap.linux.systemd.units.codex-remote-control]
+# description = "Codex app-server daemon with remote control enabled"
+# type = "oneshot"
+# remain_after_exit = true
+# after = ["network-online.target"]
+# wants = ["network-online.target"]
+# working_directory = "~"
+# environment = { HOME = "%h" }
+# exec_start = "/usr/bin/zsh -lc '~/.local/bin/mise exec -- codex remote-control start'"
+# exec_stop = "/usr/bin/zsh -lc '~/.local/bin/mise exec -- codex remote-control stop'"
+# timeout_start_sec = "120s"
+# timeout_stop_sec = "90s"
+# standard_output = "journal"
+# standard_error = "journal"

@@ -28,4 +28,8 @@ description = "Restart active systemd user services after global tool updates"
 skip_if = "! systemctl --user show-environment"
 run = [
   "systemctl --user try-restart dev.mise.t3code.service",
+  # Option 1: graceful drain + auto-continuation via --managed-daemon.
+  "systemctl --user try-restart dev.mise.codex-remote-control.service",
+  # Fallback (Option 2): replace the line above with:
+  # '"{{mise_bin}}" exec -- codex app-server daemon update --from-cli --yes',
 ]
