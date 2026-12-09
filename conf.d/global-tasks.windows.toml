@@ -10,7 +10,7 @@ run = [
   { task = "global:update-tools:uv" },
   { task = "global:update-tools:pi" },
   { task = "global:update-tools:cua" },
-  { task = "global:update-tools:service-restart" },
+  # { task = "global:update-tools:service-restart" }, # the T3 code Windows Scheduled Task is disabled for now, hence disabling this
   { task = "global:update-tools:local" },
 ]
 
