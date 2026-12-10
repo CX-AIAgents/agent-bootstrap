@@ -26,6 +26,7 @@ yq = "latest"
 fd = "latest"
 markdownlint-cli2 = "latest"
 sqlite = "latest"
+fnox = "latest"
 "npm:agent-browser" = { version = "latest", npm_args = "--ignore-scripts=false" }
 "npm:agent-desktop" = { version = "latest", allow_builds = ["agent-desktop"] }
 "npm:@googleworkspace/cli" = { version = "latest", npm_args = "--ignore-scripts=false" }

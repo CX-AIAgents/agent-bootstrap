@@ -171,8 +171,10 @@ if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
 $args = "`"$psExe`" -NoLogo -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
 $action = New-ScheduledTaskAction -Execute $conhost -Argument $args -WorkingDirectory $HOME
 
-$trigger = New-ScheduledTaskTrigger -Daily -At '06:00'
-$trigger.RandomDelay = 'PT1M'
+$dailyTrigger = New-ScheduledTaskTrigger -Daily -At '06:00'
+$dailyTrigger.RandomDelay = 'PT1M'
+$userId = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
+$logonTrigger = New-ScheduledTaskTrigger -AtLogOn -User $userId
 
 $settings = New-ScheduledTaskSettingsSet `
   -StartWhenAvailable `
@@ -184,9 +186,9 @@ $settings = New-ScheduledTaskSettingsSet `
 Register-ScheduledTask `
   -TaskName $taskName `
   -TaskPath '\' `
-  -Description 'Run mise global:update-tools once daily in a minimized standalone console.' `
+  -Description 'Run mise global:update-tools at 06:00 daily and at user logon in a minimized standalone console. Skip if already updated today.' `
   -Action $action `
-  -Trigger $trigger `
+  -Trigger @($dailyTrigger, $logonTrigger) `
   -Settings $settings `
   -Force | Out-Null
 
