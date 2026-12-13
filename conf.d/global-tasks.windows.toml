@@ -21,7 +21,17 @@ shell = "powershell -NoLogo -NoProfile -Command"
 run = [
   "scoop update",
   "scoop update --all",
-  "scoop cleanup --all",
+  # Running apps may still lock old versions.
+  '''
+  try {
+    scoop cleanup --all
+    if ($LASTEXITCODE) {
+      Write-Warning "Scoop cleanup exited with code $LASTEXITCODE"
+    }
+  } catch {
+    Write-Warning ($_ | Out-String)
+  }
+  ''',
 ]
 
 [tasks."global:update-tools:cua"]
