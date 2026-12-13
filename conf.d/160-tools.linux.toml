@@ -1,2 +1,10 @@
 # Linux/WSL2 additions for 160-tools.toml.
 [tools]
+
+# Orca headless remote server (orca-ide CLI + bundled Node + orcad).
+[tools."github:stablyai/orca"]
+version = "latest"
+asset_pattern = "orca-server-linux-{{ arch() }}.tar.gz"
+strip_components = 1
+bin_path = "bin"
+version_regex = '^v\d+\.\d+\.\d+$'
