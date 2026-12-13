@@ -22,6 +22,7 @@ run = "mise run --skip-tools add-scoop-buckets"
 "scoop:extras/openidea" = "latest"
 "scoop:extras/mpc-hc-fork" = "latest"
 "scoop:extras/t3code" = "latest"
+"scoop:extras/orca-ide" = "latest"
 
 [tasks.add-scoop-buckets]
 description = "Ensure custom Scoop buckets are added before installing packages"
