@@ -12,6 +12,8 @@ run = "mise run --skip-tools add-scoop-buckets"
 "scoop:main/psmux" = "latest"
 "scoop:main/starship" = "latest"
 "scoop:main/zstd" = "latest" # needed by deja-vu
+"scoop:main/mingw" = "latest" # GCC/G++ (UCRT + POSIX), Make, and GDB on PATH
+"scoop:main/pkgconf" = "latest" # modern pkg-config implementation
 
 # Desktop apps and fonts
 # best for terminal

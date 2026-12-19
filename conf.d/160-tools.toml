@@ -8,6 +8,9 @@ pnpm = "latest"
 java = "lts"
 node = "lts"
 bun = "latest"
+cmake = "latest"
+ninja = "latest"
+ccache = "latest"
 
 # AI Agents
 "npm:@earendil-works/pi-coding-agent" = { version = "latest", npm_args = "--ignore-scripts=false" }
@@ -35,7 +38,6 @@ fnox = "latest"
 "npm:@officecli/officecli" = { version = "latest", npm_args = "--ignore-scripts=false" }
 "pypi:ast-outline" = { version = "latest", python = "3.14" }  # tree-sitter 0.26.0 has no Python 3.15 wheels.
 "pypi:jina-cli" = "latest"
-"pypi:ninja" = "latest"
 "pypi:yt-dlp" = { version = "latest", extras = "default" }
 "pypi:tools-registry" = { version = "latest", extras = "proxy", python = "3.13" }  # treg
 "github:redhat-et/ripwire" = "latest"

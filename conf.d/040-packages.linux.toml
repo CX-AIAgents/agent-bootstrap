@@ -1,5 +1,7 @@
 [bootstrap.packages]
-"apt:build-essential" = "latest" # needed for nodejs, ast-outline.
+"apt:build-essential" = "latest" # GCC/G++, Make, and base C/C++ toolchain (also needed for nodejs, ast-outline)
+"apt:pkg-config" = "latest"
+"apt:gdb" = "latest"
 "apt:libicu-dev" = "latest" # needed for officecli
 "apt:ca-certificates" = "latest"
 "apt:curl" = "latest"
