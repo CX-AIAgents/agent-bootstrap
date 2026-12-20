@@ -1,0 +1,10 @@
+[editor]
+fontFamily = "CommitMono Nerd Font"
+
+[terminal]
+useEditorFont = false
+fontFamily = "MesloLGS Nerd Font"
+
+[agents]
+codeUseDefaultFont = false
+codeFontFamily = "CommitMono Nerd Font"

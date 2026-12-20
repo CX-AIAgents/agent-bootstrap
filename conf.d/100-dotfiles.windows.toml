@@ -1,16 +1,20 @@
-# PowerShell's $PROFILE path varies by installation method and Documents folder redirection.
-# Stage $PROFILE to a fixed path '.config/mise-bootstrap/Microsoft.PowerShell_profile.ps1' before applying dotfiles, then copy it back afterwards.
+# Dynamic Windows paths (PowerShell $PROFILE and Scoop managed apps) vary across machines.
+# Stage them to fixed paths under '~/.config/mise-bootstrap/' before applying dotfiles, then copy them back afterwards.
 [bootstrap.hooks.pre-dotfiles]
-description = "Seed missing local dotfile templates and stage PowerShell $PROFILE before applying dotfiles"
+description = "Seed missing local dotfile templates and stage dynamic Windows config files before applying dotfiles"
 run = [
   "mise run --skip-tools seed-winget-settings",
   "mise run --skip-tools seed-elyterminal-profiles",
   "mise run --skip-tools stage-pwsh-profile",
+  "mise run --skip-tools stage-winc-config",
 ]
 
 [bootstrap.hooks.post-dotfiles]
-description = "Copy staged PowerShell profile back to $PROFILE"
-run = "mise run --skip-tools restore-pwsh-profile"
+description = "Copy staged Windows config files back to their dynamic target paths"
+run = [
+  "mise run --skip-tools restore-pwsh-profile",
+  "mise run --skip-tools restore-winc-config",
+]
 
 [tasks.seed-winget-settings]
 description = "Copy winget-settings.json.template to winget-settings.json if missing"
@@ -67,6 +71,44 @@ if (Test-Path -LiteralPath $staged) {
 }
 '''
 
+[tasks.stage-winc-config]
+description = "Stage Scoop-persisted Winc config.json to a fixed path before applying dotfiles"
+hide = true
+shell = "pwsh -NoLogo -NoProfile -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+$prefix = (scoop prefix winc).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'scoop prefix winc failed' }
+$target = Join-Path $prefix 'data/config.json'
+$staged = Join-Path $HOME '.config/mise-bootstrap/winc-config.json'
+if (Test-Path -LiteralPath $target) {
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $staged) | Out-Null
+  Copy-Item -LiteralPath $target -Destination $staged -Force
+} elseif (Test-Path -LiteralPath $staged) {
+  Remove-Item -LiteralPath $staged -Force
+}
+'''
+
+[tasks.restore-winc-config]
+description = "Copy staged Winc config.json back to Scoop's Winc data directory"
+hide = true
+shell = "pwsh -NoLogo -NoProfile -Command"
+run = '''
+$ErrorActionPreference = 'Stop'
+$prefix = (scoop prefix winc).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'scoop prefix winc failed' }
+$target = Join-Path $prefix 'data/config.json'
+$staged = Join-Path $HOME '.config/mise-bootstrap/winc-config.json'
+if (Test-Path -LiteralPath $staged) {
+  $unchanged = (Test-Path -LiteralPath $target) -and
+    ((Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash -eq (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash)
+  if (-not $unchanged) {
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
+    Copy-Item -LiteralPath $staged -Destination $target -Force
+  }
+}
+'''
+
 [dotfiles]
 "~/.config/mise-bootstrap/Microsoft.PowerShell_profile.ps1/mise-activate" = { source = "dotfiles/terminal/pwsh-mise.ps1", template = "tera" }
 "~/.config/mise-bootstrap/Microsoft.PowerShell_profile.ps1/starship" = { source = "dotfiles/terminal/pwsh-starship.ps1", template = "tera" }
@@ -77,4 +119,8 @@ if (Test-Path -LiteralPath $staged) {
 "~/AppData/Roaming/ELYTerminal/settings.json/base" = { source = "dotfiles/terminal/elyterminal-settings.json", merge = true }
 "~/AppData/Roaming/ELYTerminal/settings.json/defaults" = { source = "dotfiles/terminal/elyterminal-defaults.json", merge = "missing" }
 "~/AppData/Roaming/ELYTerminal/settings.json/profiles" = { source = "dotfiles/terminal/elyterminal-profiles.json", merge = true }
+# Winc settings: staged from Scoop's persisted portable data dir, enforced font config
+"~/.config/mise-bootstrap/winc-config.json/base" = { source = "dotfiles/editor/winc-settings.json", merge = true }
+# OpenIDEA settings: enforced editor, terminal, and agent code font config
+"~/AppData/Roaming/ai.l0ng.openidea/settings.toml/base" = { source = "dotfiles/editor/openidea-settings.toml", merge = true }
 # "~/AppData/Local/Packages/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe/LocalState/settings.json/winget-settings" = { source = "dotfiles/winget-settings.json", merge = true, format = "jsonc" } # disabled for now, I think winget should be simiar situation to scoop, where it should be already preconfigured correctly before running mise bootstrap
