@@ -29,9 +29,8 @@ For Windows specific:
   - if you need `scoop` and `winget` to install tools on different drive, configure it before `mise bootstrap`
 - install followings:
   - latest Visual C++ via `winget install Microsoft.VCRedist.2015+.x64`
-- optional (for native MSVC ABI builds such as `node-gyp`, Rust MSVC, Python C extensions, or Win32/DirectX projects):
-  - Visual Studio Build Tools with the C++ workload (`Microsoft.VisualStudio.Workload.VCTools`), installed via Visual Studio Installer or `winget install Microsoft.VisualStudio.BuildTools --override "--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"`
-  - coexists cleanly with the MinGW-w64 GCC toolchain (`g++`, `make`, `gdb`) installed automatically by `mise bootstrap`
+- (optional but recommended) Visual Studio Build Tools:
+  - installed via Visual Studio Installer or `winget install Microsoft.VisualStudio.BuildTools --override "--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"`
 
 For linux specific:
 
