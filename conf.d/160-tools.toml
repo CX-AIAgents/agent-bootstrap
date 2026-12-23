@@ -16,7 +16,7 @@ ccache = "latest"
 "npm:@earendil-works/pi-coding-agent" = { version = "latest", npm_args = "--ignore-scripts=false" }
 "npm:@openai/codex" = { version = "latest", npm_args = "--ignore-scripts=false" }
 # Use fixed version on deepseek harness as it is too new, an update will likely break many plugins
-"npm:@deepseek-ai/dsh" = { version = "0.2.2-rc.5", npm_args = "--ignore-scripts=false" }
+# "npm:@deepseek-ai/dsh" = { version = "0.2.2-rc.5", npm_args = "--ignore-scripts=false" } # orca and t3 code with subscription is enough for me
 antigravity-cli = "latest"
 "npm:t3" = "latest"
 
