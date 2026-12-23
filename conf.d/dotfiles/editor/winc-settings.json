@@ -1,8 +1,12 @@
 {
   "editor": {
-    "font": "CommitMono Nerd Font"
+    "font": "CommitMono Nerd Font",
+    "wordWrap": true
   },
   "terminal": {
     "font": "MesloLGS Nerd Font"
-  }
+  },
+  "markdown": {
+    "fitTablesToTextWidth": true
+  },
 }
