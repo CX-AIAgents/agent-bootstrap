@@ -4,9 +4,16 @@
     "wordWrap": true
   },
   "terminal": {
+    "enabled": true,
     "font": "MesloLGS Nerd Font"
   },
   "markdown": {
     "fitTablesToTextWidth": true
+  },
+  "update": {
+    "autoCheck": false
+  },
+  "git": {
+    "enabled": true
   }
 }
