@@ -1,7 +1,8 @@
 {
   "editor": {
     "font": "CommitMono Nerd Font",
-    "wordWrap": true
+    "wordWrap": true,
+    "autoSave": "onFocusChange"
   },
   "terminal": {
     "enabled": true,
