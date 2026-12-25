@@ -70,3 +70,29 @@ standard_error = "journal"
 # timeout_stop_sec = "90s"
 # standard_output = "journal"
 # standard_error = "journal"
+
+[bootstrap.linux.systemd.units.orca]
+description = "Orca remote server"
+after = ["network-online.target"]
+wants = ["network-online.target"]
+working_directory = "~"
+environment = { HOME = "%h" }
+exec_start = "/usr/bin/zsh -lc 'exec ~/.local/bin/mise exec -- orca-ide serve --supervise --no-pairing --port {{ vars.orca_port }}'"
+restart = "on-failure"
+restart_sec = "10s"
+timeout_stop_sec = "90s"
+standard_output = "journal"
+standard_error = "journal"
+
+# mise's systemd unit schema has no native KillMode/TasksMax keys, so use a drop-in.
+# KillMode=process ensures Orca's terminal daemon and live agent sessions survive restarts/updates.
+[bootstrap.directories."~/.config/systemd/user/dev.mise.orca.service.d"]
+mode = "0755"
+
+[bootstrap.files."~/.config/systemd/user/dev.mise.orca.service.d/override.conf"]
+mode = "0644"
+content = """
+[Service]
+KillMode=process
+TasksMax=infinity
+"""
