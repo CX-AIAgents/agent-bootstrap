@@ -21,7 +21,7 @@ run = "mise run --skip-tools add-scoop-buckets"
 # best for coding, maybe better than Jetbrain Mono, see https://www.reddit.com/r/neovim/comments/1itje9p/is_anyone_else_very_picky_about_which_monospace/
 "scoop:nerd-fonts/CommitMono-NF" = "latest"
 # a CJK supported font similar to Jetbrain Mono, used in app that can't set two fonts to support Chinese, such as Orca
-"scoop:nerd-fonts/Maple-Mono-NF" = "latest"
+"scoop:nerd-fonts/Maple-Mono-NF-CN" = "latest"
 "scoop:backit/elyterminal" = "latest"
 "scoop:extras/openidea" = "latest"
 "scoop:extras/winc" = "latest"
