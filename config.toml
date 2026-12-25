@@ -2,8 +2,9 @@
 [settings.self_update]
 auto = true
 
-# Shared variables that may be overridden per device in config.local.toml
-# or conf.d/*.local.toml.
+# Shared variables that may be overridden per device in config.local.toml or conf.d/*.local.toml.
 [vars]
 # Default T3 Code server port.
 t3code_port = 3773
+# Default Orca remote server port.
+orca_port = 6768

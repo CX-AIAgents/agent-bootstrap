@@ -29,6 +29,7 @@ skip_if = "! systemctl --user show-environment"
 run = [
   "systemctl --user try-restart dev.mise.t3code.service",
   "systemctl --user try-restart dev.mise.codex-remote-control.service",
+  "systemctl --user try-restart dev.mise.orca.service",
   # Or use the following for codex app-server
   # '"{{mise_bin}}" exec -- codex app-server daemon update --from-cli --yes',
 ]
